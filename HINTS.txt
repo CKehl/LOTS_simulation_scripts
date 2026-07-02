@@ -1,0 +1,68 @@
+==== PyGNOME ====
+conda activate /data/p314306/bin-x86_64/pygnome
+
+
+
+
+
+==== OpenDrift ====
+conda create -p /data/p314306/bin-x86_64/opendrift_conda -c conda-forge python=3 matplotlib>=3.5 numpy>1.23 scipy>=1.14 netcdf4 ffmpeg pyproj>=2.3 libgdal>=3.1 gdal>=3.1 xarray=2025.9.0 dask geopandas cfgrib cf_xarray pygrib xhistogram requests pytest=8 pytest-cov pytest-benchmark pytest-mpl cartopy>=0.20 nc-time-axis geojson pynucos>=2.12 isodate coloredlogs cmocean utm roaring-landmask>=0.7 adios_db=1.2.5 copernicusmarine>=2.0 bottleneck python-dotenv pip git
+
+conda activate /data/p314306/bin-x86_64/opendrift_conda
+
+pip install git+http://github.com/OpenDrift/trajan.git
+conda install cairocffi pygobject wxPython
+
+pip install --no-deps -e .
+
+-> pre-download GSHHG shapefiles (original server closed due to US administration)
+1. Download shp files from https://www.soest.hawaii.edu/pwessel/gshhg/index.html  -->  http://www.soest.hawaii.edu/pwessel/gshhg/gshhg-shp-2.3.7.zip
+2. Open gshhg-shp-2.3.7.zip  --  subdirectory 'GSHHS_shp'  -- select all
+3. If using conda: extract selected folders & files to <conda-env-head>/lib/python<version>/site-packages/cartopy/shapefiles/gshhg/
+   --> create necessary subfolders in the process
+   if running local: extract selected folders & files to ${HOME}/.local/share/cartopy/shapefiles/gshhg/
+
+test via: 
+p314306@ai178243:/data/p314306/git/LOTS_simulation_scripts/BickleyJet2D/OpenDrift$ python3 ./sampel_run.py
+
+
+
+
+Matplotlib backends:
+'gtk3agg', 'gtk3cairo', 'gtk4agg', 'gtk4cairo', 'macosx', 'nbagg', 'notebook', 'qtagg', 'qtcairo', 'qt5agg', 'qt5cairo', 'tkagg', 'tkcairo', 'webagg', 'wx', 'wxagg', 'wxcairo', 'agg', 'cairo', 'pdf', 'pgf', 'ps', 'svg', 'template'
+
+
+
+
+
+
+==== OceanTracker ====
+conda create -p /data/p314306/bin-x86_64/oceantracker_conda -c conda-forge python=3 numba numpy netcdf4 xarray scipy pyproj psutil matplotlib pyyaml ffmpeg-python ipykernel requests pip
+
+conda activate /data/p314306/bin-x86_64/oceantracker_conda
+
+
+
+conda create -p /data/p314306/bin-x86_64/pygnome -c conda-forge python=3.13 --file conda_requirements.txt --file conda_requirements_build.txt --file conda_requirements_test.txt
+conda activate /data/p314306/bin-x86_64/pygnome
+
+
+
+
+==== TRACMASS ====
+conda create -p /data/p314306/bin-x86_64/tracmass_conda -c conda-forge python=3
+conda activate /data/p314306/bin-x86_64/tracmass_conda
+make clean && make
+
+
+
+==== PARCELS ====
+
+
+
+
+
+==== SplitNetCDF.py ====
+(parcels or opendrift env)
+python3 SplitNetCDF.py -d /projects/svcg-vis-data/hydrodynamics/BickleyJet -f bickleyjetU.nc -o /projects/svcg-vis-data/hydrodynamics/BickleyJet/half-daily/ -Fv vozocrtx --xvar x --yvar y --zvar depthu --tvar time_counter -Fvn "U"
+python3 SplitNetCDF.py -d /projects/svcg-vis-data/hydrodynamics/BickleyJet -f bickleyjetV.nc -o /projects/svcg-vis-data/hydrodynamics/BickleyJet/half-daily/ -Fv vomecrty --xvar x --yvar y --zvar depthv --tvar time_counter -Fvn "V"

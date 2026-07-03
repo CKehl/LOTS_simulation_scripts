@@ -57,7 +57,9 @@ make clean && make
 
 
 ==== PARCELS ====
-
+conda create -p /data/p314306/bin-x86_64/parcels_conda -c conda-forge --file conda_requirements.txt
+conda activate /data/p314306/bin-x86_64/parcels_conda
+pip install --no-build-isolation --no-deps -e .
 
 
 

@@ -1,3 +1,7 @@
+"""
+Author: Dr. Christian Kehl
+Date: 28-06-2026
+"""
 from datetime import datetime, timedelta
 from opendrift.models.oceandrift import OceanDrift
 from reader_bickley_asField import Reader
@@ -25,7 +29,7 @@ o.set_config('drift:vertical_mixing', False)
 o.set_config('drift:stokes_drift', False)
 o.set_config('general:seafloor_action', 'lift_to_seafloor')
 o.set_config('seed:seafloor', False)
-# o.set_config('general:use_auto_landmask', False)
+o.set_config('general:use_auto_landmask', False)
 o.set_config('environment:fallback:land_binary_mask', 0)
 
 reader_bickley = Reader()
@@ -42,6 +46,10 @@ ofpath = os.path.join("/data", "p314306", "git", "LOTS_simulation_scripts", "Bic
 # o.run(time_step=timedelta(hours=1), duration=timedelta(minutes=8764), time_step_output=timedelta(minutes=180), outfile=ofpath)
 # o.run(time_step=timedelta(minutes=60), duration=timedelta(minutes=1440), time_step_output=timedelta(minutes=180), outfile=ofpath)
 o.run(time_step=timedelta(minutes=60), duration=timedelta(days=365), time_step_output=timedelta(minutes=180), outfile=ofpath)
+
 # o.animation(filename='animation.mp4', background=['x_sea_water_velocity', 'y_sea_water_velocity'])
 # o.animation(filename='animation.mp4', background=['u_eastward', 'v_northward'])
-o.animation(filename='animation_full.mp4', corners=[-179.0, 179.0, -85.0, 85.0], background=['x_sea_water_velocity', 'y_sea_water_velocity'])
+# o.animation(filename='animation.mp4', corners=[-179.0, 179.0, -85.0, 85.0], background=['u_eastward', 'v_northward'])
+# o.animation(filename='animation.mp4', corners=[-179.0, 179.0, -85.0, 85.0], background=['sea_water_speed'])
+# o.animation(filename='animation.mp4', corners=[-179.0, 179.0, -85.0, 85.0], buffer=0, hide_landmask=True)
+o.animation(filename='animation_full.mp4', corners=[-179.0, 179.0, -85.0, 85.0], buffer=0, hide_landmask=True)

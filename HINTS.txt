@@ -26,6 +26,7 @@ test via:
 p314306@ai178243:/data/p314306/git/LOTS_simulation_scripts/BickleyJet2D/OpenDrift$ python3 ./sampel_run.py
 
 
+(/data/p314306/bin-x86_64/opendrift_conda) p314306@ai178243:/data/p314306/git/LOTS_simulation_scripts/BickleyJet2D/OpenDrift$ python3 ./bickleyReader_run.py PROJ_IGNORE_CELESTIAL_BODY=YES
 
 
 Matplotlib backends:

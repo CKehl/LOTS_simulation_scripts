@@ -1,0 +1,21 @@
+WARNING: from next version (1.14.10), loglevel of 0 will give no logging, please change to 10 for DEBUG
+===========================
+Reader: bickleyU
+Reader type: opendrift.readers.reader_netCDF_CF_generic
+Projection: 
+  +proj=merc +x_0=10007.545 +y_0=0 +lon_0=0 +lat_0=0 +lat_ts=0 +units=m +a=10007.545 +b=3500.0 +k_0=3.1413
+Coverage: [degrees]
+  xmin: 0.000000   xmax: 20015.085938   step: 41.7851   numx: 480
+  ymin: -3500.000000   ymax: 3500.000000   step: 14.6138   numy: 480
+  Corners (lon, lat):
+    (-57.30,  65.90)  ( 57.30,  65.90)
+    (-57.30, -65.90)  ( 57.30, -65.90)
+Vertical levels [m]: 
+  [0.]
+Available time range:
+  start: 2000-01-01 00:00:00   end: 2001-01-01 00:00:00   step: 6 days, 2:24:00
+    61 times (0 missing)
+Variables:
+  x_sea_water_velocity
+===========================
+

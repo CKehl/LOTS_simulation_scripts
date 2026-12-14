@@ -162,6 +162,7 @@ class Reader(BaseReader, ContinuousReader):
         X2 = np.radians(lat)
         # X2 = X2 if np.all(X2 >= .0) else X2 + np.pi
         X2 = X2 * self.r0  #  + (self.r0 / 2.0)
+        logger.debug("dx: {}, dy: {}".format(self.dx, self.dy))
 
         logger.debug("X1 - min: {}, max: {}, mean: {}".format(np.nanmin(X1), np.nanmax(X1), np.mean(X1)))
         logger.debug("X2 - min: {}, max: {}, mean: {}".format(np.nanmin(X2), np.nanmax(X2), np.mean(X2)))
@@ -169,6 +170,7 @@ class Reader(BaseReader, ContinuousReader):
         logger.debug("lat - min: {}, max: {}, mean: {}".format(np.nanmin(lat), np.nanmax(lat), np.mean(lat)))
 
         t = (time-self.initial_time).total_seconds() if time is not None else 0
+        logger.debug("TIME - t: {}, t0: {}, time: {}".format(t.total_seconds(), self.initial_time.total_seconds(), t))
         # time_f = np.fmod(t, self.Tp)
         time_f = t
         f1 = eps1 * np.exp(-1j * k1 * c1 * time_f)  # value
@@ -178,6 +180,10 @@ class Reader(BaseReader, ContinuousReader):
         # x2 = X2 - self.dy / 2.0
         x1 = X1
         x2 = X2
+        # Sigma1 = eps1 * np.cos(k1 * (x1 - c1 * time_f))  # value
+        # Sigma2 = eps2 * np.cos(k2 * (x1 - c2 * time_f))  # value
+        # Sigma3 = eps3 * np.cos(k3 * (x1 - c3 * time_f))  # value
+        # realSum = Sigma1 + Sigma2 + Sigma3
         F1 = f1 * np.exp(1j * k1 * x1)  # vec
         F2 = f2 * np.exp(1j * k2 * x1)  # vec
         F3 = f3 * np.exp(1j * k3 * x1)  # vec
